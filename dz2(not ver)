@@ -1,0 +1,49 @@
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    const int N = 3;
+    const int M = 5;
+
+    int a[N][M] = {
+        {2, 4, 7, 9, 12},
+        {3, 5, 8, 6, 10},
+        {1, 4, 6, 8, 11}
+    };
+
+    int count = 0;
+
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < M; j++)
+        {
+            bool special = true;
+
+            for (int k = 0; k < j; k++)
+            {
+                if (a[i][k] >= a[i][j])
+                    special = false;
+            }
+
+            for (int k = j + 1; k < M; k++)
+            {
+                if (a[i][k] <= a[i][j])
+                    special = false;
+            }
+
+            if (special)
+            {
+                cout << "Element: " << a[i][j];
+                cout << ", index: [" << i << "][" << j << "]" << endl;
+
+                count++;
+            }
+        }
+    }
+
+    cout << "Quantity: " << count << endl;
+
+    return 0;
+}
